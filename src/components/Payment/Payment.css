@@ -1,0 +1,437 @@
+.payment {
+  padding: var(--spacing-xl) 0;
+  min-height: calc(100vh - 80px);
+}
+
+/* Payment Header */
+.payment-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xxl);
+}
+
+.payment-header h1 {
+  margin-bottom: var(--spacing-md);
+}
+
+.payment-header p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+/* Payment Content */
+.payment-content {
+  display: grid;
+  gap: var(--spacing-xl);
+}
+
+/* Balance Card */
+.balance-card {
+  padding: var(--spacing-xl);
+}
+
+.balance-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.balance-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--highlight-primary), var(--highlight-secondary));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.balance-details h2 {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.5rem;
+}
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--highlight-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.balance-details p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+/* Withdrawal Section */
+.withdrawal-card {
+  padding: var(--spacing-xl);
+}
+
+.withdrawal-card h3 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.withdrawal-card > p {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Payment Methods */
+.payment-methods {
+  margin-bottom: var(--spacing-xl);
+}
+
+.payment-methods h4 {
+  margin-bottom: var(--spacing-lg);
+  font-size: 1.25rem;
+}
+
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.method-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.method-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.method-card.selected {
+  border-color: var(--highlight-primary);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.method-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.method-info h5 {
+  margin-bottom: var(--spacing-xs);
+  font-size: 1rem;
+}
+
+.method-info p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.method-info p:last-child {
+  margin-bottom: 0;
+}
+
+/* Withdrawal Form */
+.withdrawal-form {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.amount-input-container {
+  position: relative;
+}
+
+.amount-input-container .form-input {
+  padding-right: 80px;
+}
+
+.currency-label {
+  position: absolute;
+  right: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.fee-info {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-top: var(--spacing-xs);
+}
+
+/* Transaction History */
+.history-card {
+  padding: var(--spacing-xl);
+}
+
+.history-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.history-header h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0;
+}
+
+.history-header svg {
+  color: var(--highlight-primary);
+}
+
+.transactions-list {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition-fast);
+}
+
+.transaction-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.transaction-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.transaction-details {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.transaction-info h4 {
+  margin-bottom: var(--spacing-xs);
+  font-size: 1rem;
+}
+
+.transaction-info p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.transaction-date {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.transaction-amount {
+  text-align: right;
+}
+
+.amount {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.transaction-hash {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* Withdrawal Modal */
+.withdrawal-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--spacing-md);
+}
+
+.modal-content {
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.close-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.close-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-body {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.withdrawal-summary {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item.total {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--highlight-primary);
+  border-top: 2px solid rgba(233, 69, 96, 0.3);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+/* Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: var(--spacing-sm);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .balance-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .methods-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .transaction-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .transaction-amount {
+    text-align: left;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .balance-amount {
+    font-size: 2rem;
+  }
+  
+  .method-card {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-sm);
+  }
+  
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .transaction-details {
+    width: 100%;
+  }
+  
+  .modal-content {
+    margin: var(--spacing-sm);
+  }
+} 

@@ -1,0 +1,539 @@
+.games {
+  padding: var(--spacing-xl) 0;
+  min-height: calc(100vh - 80px);
+}
+
+/* Games Header */
+.games-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xxl);
+}
+
+.games-header h1 {
+  margin-bottom: var(--spacing-md);
+}
+
+.games-header p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+/* Games Grid */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.game-card {
+  padding: var(--spacing-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.game-card:nth-child(1) { animation-delay: 0.1s; }
+.game-card:nth-child(2) { animation-delay: 0.2s; }
+.game-card:nth-child(3) { animation-delay: 0.3s; }
+.game-card:nth-child(4) { animation-delay: 0.4s; }
+
+.game-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-lg);
+  font-size: 2rem;
+  color: var(--text-primary);
+  transition: var(--transition-normal);
+}
+
+.game-card:hover .game-icon {
+  transform: scale(1.1);
+}
+
+.game-content {
+  margin-bottom: var(--spacing-lg);
+}
+
+.game-content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.game-content p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+.game-meta {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.difficulty,
+.reward {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.difficulty {
+  background: rgba(255, 193, 7, 0.2);
+  color: var(--warning);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.reward {
+  background: rgba(233, 69, 96, 0.2);
+  color: var(--highlight-primary);
+  border: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+.play-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+/* Game Modal */
+.game-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--spacing-md);
+}
+
+.game-modal-content {
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.game-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-modal-header h2 {
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.close-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.game-modal-body {
+  min-height: 400px;
+}
+
+/* Math Game Styles */
+.math-game {
+  text-align: center;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.game-info h3 {
+  margin-bottom: var(--spacing-xs);
+}
+
+.game-info p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.game-stats {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat svg {
+  color: var(--highlight-primary);
+}
+
+.problem-container {
+  margin-bottom: var(--spacing-lg);
+}
+
+.problem h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--highlight-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.answer-form {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.answer-input {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1.25rem;
+  text-align: center;
+  min-width: 200px;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.feedback {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 500;
+}
+
+.feedback.correct {
+  background: rgba(40, 167, 69, 0.2);
+  color: var(--success);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.feedback.incorrect {
+  background: rgba(220, 53, 69, 0.2);
+  color: var(--danger);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.game-instructions {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-instructions p {
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-secondary);
+}
+
+.game-instructions p:last-child {
+  margin-bottom: 0;
+}
+
+.math-game-result {
+  text-align: center;
+}
+
+.final-score {
+  margin-bottom: var(--spacing-lg);
+}
+
+.final-score p {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Dice Game Styles */
+.dice-game {
+  text-align: center;
+}
+
+.game-info {
+  margin-bottom: var(--spacing-lg);
+}
+
+.game-info p {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.score {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--highlight-primary);
+}
+
+.dice-container {
+  margin-bottom: var(--spacing-lg);
+}
+
+.dice {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--highlight-primary), var(--highlight-secondary));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 auto;
+  transition: var(--transition-normal);
+}
+
+.dice.rolling {
+  animation: roll 1s ease-in-out;
+}
+
+@keyframes roll {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(0.9); }
+  75% { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Puzzle Game Styles */
+.puzzle-game {
+  text-align: center;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  max-width: 300px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.puzzle-tile {
+  width: 80px;
+  height: 80px;
+  background: var(--highlight-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.puzzle-tile:hover:not(.empty) {
+  background: var(--highlight-secondary);
+  transform: scale(1.05);
+}
+
+.puzzle-tile.empty {
+  background: transparent;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  cursor: default;
+}
+
+.moves {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--highlight-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Quiz Game Styles */
+.quiz-game {
+  text-align: center;
+}
+
+.question {
+  margin-bottom: var(--spacing-lg);
+}
+
+.question h3 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.question p {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.options {
+  display: grid;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.option-btn {
+  text-align: left;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1rem;
+}
+
+.progress {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--highlight-primary);
+}
+
+.quiz-result {
+  text-align: center;
+}
+
+.quiz-result h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.quiz-result p {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Game Complete Styles */
+.game-complete {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  border-radius: var(--radius-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.game-complete svg {
+  font-size: 3rem;
+  color: var(--success);
+  margin-bottom: var(--spacing-md);
+}
+
+.game-complete h3 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--success);
+}
+
+.game-failed {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  border-radius: var(--radius-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.game-failed svg {
+  font-size: 3rem;
+  color: var(--danger);
+  margin-bottom: var(--spacing-md);
+}
+
+.game-failed h3 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--danger);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .game-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .game-stats {
+    justify-content: center;
+  }
+  
+  .answer-form {
+    flex-direction: column;
+  }
+  
+  .answer-input {
+    min-width: 100%;
+  }
+  
+  .puzzle-grid {
+    max-width: 250px;
+  }
+  
+  .puzzle-tile {
+    width: 70px;
+    height: 70px;
+    font-size: 1.25rem;
+  }
+  
+  .dice {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-modal-content {
+    margin: var(--spacing-sm);
+  }
+  
+  .problem h2 {
+    font-size: 2rem;
+  }
+  
+  .puzzle-grid {
+    max-width: 200px;
+  }
+  
+  .puzzle-tile {
+    width: 60px;
+    height: 60px;
+    font-size: 1rem;
+  }
+  
+  .dice {
+    width: 70px;
+    height: 70px;
+    font-size: 1.75rem;
+  }
+} 

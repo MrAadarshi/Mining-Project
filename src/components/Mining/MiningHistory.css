@@ -1,0 +1,444 @@
+/* Mining History Styles */
+.mining-history {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: var(--spacing-lg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header */
+.history-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.history-header h1 {
+  margin-bottom: var(--spacing-sm);
+  font-size: clamp(2rem, 5vw, 3rem);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.history-header p {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 3vw, 1.1rem);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  transition: var(--transition-normal);
+  min-height: 120px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.stat-icon {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--highlight-primary);
+  background: rgba(233, 69, 96, 0.1);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-content {
+  flex: 1;
+  min-width: 0; /* Allow text to wrap */
+}
+
+.stat-value {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+  font-weight: 500;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.3;
+}
+
+/* History Section */
+.history-section {
+  margin-top: var(--spacing-xl);
+}
+
+.history-card {
+  padding: var(--spacing-xl);
+}
+
+.history-list-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.history-list-header h3 {
+  color: var(--text-primary);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.history-list-header svg {
+  color: var(--highlight-primary);
+}
+
+/* History List */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition-normal);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.history-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--highlight-primary);
+}
+
+.session-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.session-details {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+  min-width: 0; /* Allow flex items to shrink */
+}
+
+.session-info {
+  flex: 1;
+  min-width: 0; /* Allow text to wrap */
+}
+
+.session-info h4 {
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.session-info p {
+  color: var(--text-secondary);
+  font-size: clamp(0.8rem, 2vw, 0.875rem);
+  margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.session-info svg {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.session-earnings {
+  text-align: right;
+  flex-shrink: 0;
+  min-width: 120px;
+}
+
+.earnings-amount {
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: var(--spacing-xs);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.earnings-usd {
+  font-size: clamp(0.8rem, 2vw, 0.875rem);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.session-status {
+  font-size: clamp(0.7rem, 2vw, 0.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Empty History State */
+.empty-history {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  color: var(--text-secondary);
+}
+
+.empty-history .empty-icon {
+  font-size: clamp(3rem, 8vw, 4rem);
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.5;
+}
+
+.empty-history h3 {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+.empty-history p {
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .mining-history {
+    padding: var(--spacing-md);
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+  }
+  
+  .stat-card {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+  
+  .history-item {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+  
+  .session-details {
+    gap: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .mining-history {
+    padding: var(--spacing-sm);
+  }
+  
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+  
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+  
+  .stat-icon {
+    font-size: 2rem;
+    padding: var(--spacing-md);
+    width: 50px;
+    height: 50px;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+  
+  .history-card {
+    padding: var(--spacing-md);
+  }
+  
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+  
+  .session-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    width: 100%;
+  }
+  
+  .session-earnings {
+    text-align: left;
+    width: 100%;
+  }
+  
+  .empty-history {
+    padding: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .mining-history {
+    padding: var(--spacing-xs);
+  }
+  
+  .container {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  
+  .stat-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .stat-icon {
+    font-size: 1.5rem;
+    padding: var(--spacing-sm);
+    width: 40px;
+    height: 40px;
+  }
+  
+  .stat-value {
+    font-size: 1.25rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+  }
+  
+  .history-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .history-item {
+    padding: var(--spacing-sm);
+  }
+  
+  .session-info h4 {
+    font-size: 1rem;
+  }
+  
+  .session-info p {
+    font-size: 0.8rem;
+  }
+  
+  .earnings-amount {
+    font-size: 1rem;
+  }
+  
+  .earnings-usd {
+    font-size: 0.8rem;
+  }
+  
+  .session-status {
+    font-size: 0.7rem;
+  }
+  
+  .empty-history {
+    padding: var(--spacing-lg);
+  }
+  
+  .empty-history h3 {
+    font-size: 1.25rem;
+  }
+  
+  .empty-history p {
+    font-size: 1rem;
+  }
+}
+
+/* Ensure text doesn't overflow on very small screens */
+@media (max-width: 360px) {
+  .stat-card {
+    padding: var(--spacing-xs);
+  }
+  
+  .stat-value {
+    font-size: 1.1rem;
+  }
+  
+  .stat-label {
+    font-size: 0.7rem;
+  }
+  
+  .history-item {
+    padding: var(--spacing-xs);
+  }
+  
+  .session-info h4 {
+    font-size: 0.9rem;
+  }
+  
+  .earnings-amount {
+    font-size: 0.9rem;
+  }
+} 

@@ -1,0 +1,725 @@
+.achievements {
+  padding: var(--spacing-xl) 0;
+  min-height: calc(100vh - 110px);
+}
+
+/* Header */
+.achievements-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.achievements-header h1 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.achievements-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Stats Overview */
+.stats-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--highlight-primary), var(--highlight-secondary));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--highlight-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Level Section */
+.level-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.level-card {
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.level-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.level-header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.level-badge {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--warning), #ff8c00);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--bg-primary);
+}
+
+.level-progress {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.xp-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary));
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease-out;
+}
+
+/* Tabs Navigation */
+.tabs-navigation {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-sm);
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: var(--transition-normal);
+  font-weight: 500;
+  white-space: nowrap;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn.active {
+  color: var(--highlight-primary);
+  background: rgba(233, 69, 96, 0.1);
+  border: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+.tab-btn svg {
+  font-size: 1rem;
+}
+
+/* Tab Content */
+.tab-content {
+  min-height: 400px;
+}
+
+/* Achievements Tab */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.achievement-card {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  transition: var(--transition-normal);
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.achievement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.achievement-card.unlocked {
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  background: rgba(76, 175, 80, 0.05);
+}
+
+.achievement-card.locked {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0.7;
+}
+
+.achievement-icon {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.unlock-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background: var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--bg-primary);
+}
+
+.lock-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--bg-primary);
+}
+
+.achievement-content {
+  flex: 1;
+}
+
+.achievement-content h3 {
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.achievement-content p {
+  margin: 0 0 var(--spacing-sm) 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.achievement-rewards {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.reward, .xp {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.reward {
+  background: rgba(76, 175, 80, 0.2);
+  color: var(--success);
+}
+
+.xp {
+  background: rgba(255, 193, 7, 0.2);
+  color: var(--warning);
+}
+
+.unlock-date {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.progress-info .progress-bar {
+  height: 6px;
+  margin-bottom: 0;
+}
+
+.progress-info span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Daily Rewards Tab */
+.daily-rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.daily-reward-card {
+  text-align: center;
+  padding: var(--spacing-lg);
+  transition: var(--transition-normal);
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.daily-reward-card.claimed {
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  background: rgba(76, 175, 80, 0.05);
+}
+
+.daily-reward-card.next {
+  border: 1px solid rgba(233, 69, 96, 0.3);
+  background: rgba(233, 69, 96, 0.1);
+  animation: pulse 2s infinite;
+}
+
+.daily-reward-card.locked {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0.5;
+}
+
+.day-number {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.reward-amount {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.btc {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.xp {
+  font-size: 0.875rem;
+  color: var(--warning);
+}
+
+.reward-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.claimed {
+  color: var(--success);
+}
+
+.next {
+  color: var(--highlight-primary);
+}
+
+.locked {
+  color: var(--text-secondary);
+}
+
+/* Referrals Tab */
+.referral-overview {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+.referral-overview h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.referral-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.stat .label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.stat .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--highlight-primary);
+}
+
+.referral-code-section {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+.referral-code-section h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.referral-code-display {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.code-input {
+  display: flex;
+  flex: 1;
+  min-width: 200px;
+}
+
+.code-input input {
+  flex: 1;
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  color: var(--text-primary);
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.copy-btn {
+  padding: var(--spacing-md);
+  background: var(--highlight-primary);
+  border: none;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: var(--highlight-secondary);
+}
+
+.share-btn {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-accent);
+  border: 1px solid var(--highlight-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.share-btn:hover {
+  background: var(--highlight-primary);
+}
+
+.referral-info {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.referrals-list {
+  padding: var(--spacing-lg);
+}
+
+.referrals-list h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.referrals-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.referral-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.referral-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.referral-id {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.referral-date {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.referral-earnings {
+  font-weight: 600;
+  color: var(--success);
+}
+
+.empty-referrals {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--text-secondary);
+}
+
+.empty-referrals svg {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+/* Daily Reward Modal */
+.daily-reward-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--spacing-md);
+}
+
+.modal-content {
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-header h2 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--highlight-primary);
+}
+
+.reward-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.reward-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--highlight-primary), var(--highlight-secondary));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.reward-details {
+  text-align: left;
+}
+
+.reward-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reward-xp {
+  font-size: 1.25rem;
+  color: var(--warning);
+  margin-bottom: var(--spacing-xs);
+}
+
+.streak-info {
+  font-size: 1rem;
+  color: var(--highlight-primary);
+  font-weight: 600;
+}
+
+.modal-footer {
+  margin-top: var(--spacing-lg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stats-overview {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-md);
+  }
+  
+  .tabs-navigation {
+    gap: var(--spacing-xs);
+  }
+  
+  .tab-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-width: 100px;
+    font-size: 0.875rem;
+  }
+  
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .achievement-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .achievement-rewards {
+    justify-content: center;
+  }
+  
+  .daily-rewards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  
+  .referral-code-display {
+    flex-direction: column;
+  }
+  
+  .code-input {
+    min-width: auto;
+  }
+  
+  .referral-item {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .level-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .level-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .level-badge {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+  
+  .achievement-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .daily-rewards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+  
+  .reward-display {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .reward-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+} 

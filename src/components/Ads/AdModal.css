@@ -1,0 +1,324 @@
+/* Ad Modal Styles */
+.ad-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ad-modal {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Ad Header */
+.ad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ad-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ad-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.ad-sponsor {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.ad-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-control-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.ad-control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.ad-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.ad-close-btn:hover {
+  background: rgba(233, 69, 96, 0.2);
+  color: var(--highlight-primary);
+}
+
+/* Ad Content */
+.ad-content {
+  padding: 20px;
+}
+
+.ad-video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.ad-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-accent));
+}
+
+.ad-placeholder-content {
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.ad-logo {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.ad-placeholder-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--highlight-primary);
+}
+
+.ad-placeholder-content p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* Timer */
+.ad-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 300px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Ad Footer */
+.ad-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ad-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skip-ad-btn {
+  background: var(--highlight-primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skip-ad-btn:hover {
+  background: var(--highlight-secondary);
+  transform: translateY(-1px);
+}
+
+.skip-timer {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.ad-reward {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reward-text {
+  font-size: 0.9rem;
+  color: var(--highlight-primary);
+  font-weight: 600;
+}
+
+/* Ad Disclaimer */
+.ad-disclaimer {
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ad-disclaimer p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0;
+  text-align: center;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ad-modal-overlay {
+    padding: 10px;
+  }
+  
+  .ad-modal {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+  
+  .ad-header {
+    padding: 12px 16px;
+  }
+  
+  .ad-content {
+    padding: 16px;
+  }
+  
+  .ad-placeholder-content h3 {
+    font-size: 1.3rem;
+  }
+  
+  .ad-placeholder-content p {
+    font-size: 0.9rem;
+  }
+  
+  .timer-text {
+    font-size: 1rem;
+  }
+  
+  .ad-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .ad-actions {
+    justify-content: center;
+  }
+  
+  .ad-reward {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ad-modal-overlay {
+    padding: 5px;
+  }
+  
+  .ad-header {
+    padding: 10px 12px;
+  }
+  
+  .ad-content {
+    padding: 12px;
+  }
+  
+  .ad-logo {
+    font-size: 2.5rem;
+  }
+  
+  .ad-placeholder-content h3 {
+    font-size: 1.1rem;
+  }
+  
+  .ad-placeholder-content p {
+    font-size: 0.8rem;
+  }
+  
+  .timer-text {
+    font-size: 0.9rem;
+  }
+  
+  .skip-ad-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+} 
