@@ -23,7 +23,7 @@ const MiningHistory = () => {
     if (user) {
       loadMiningHistory();
     }
-  }, [user, getMiningHistory]);
+  }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Listen for mining history updates
   useEffect(() => {
@@ -41,21 +41,34 @@ const MiningHistory = () => {
     };
   }, [user]);
 
-  const loadMiningHistory = () => {
-    const history = getMiningHistory();
-    setMiningHistory(history);
-    updateStatistics(history);
+  const loadMiningHistory = async () => {
+    try {
+      const history = await getMiningHistory();
+      setMiningHistory(history);
+      updateStatistics(history);
+    } catch (error) {
+      console.error('Error loading mining history:', error);
+      setMiningHistory([]);
+      updateStatistics([]);
+    }
   };
-
-  const updateStatistics = (history) => {
-    const total = history.reduce((sum, session) => sum + session.earnings, 0);
-    const avgTime = history.length > 0 
-      ? history.reduce((sum, session) => sum + session.duration, 0) / history.length 
-      : 0;
     
-    setTotalEarned(total);
-    setTotalSessions(history.length);
-    setAverageSessionTime(avgTime);
+  const updateStatistics = (history) => {
+    try {
+      const total = history.reduce((sum, session) => sum + (session.earnings || 0), 0);
+      const avgTime = history.length > 0 
+        ? history.reduce((sum, session) => sum + (session.duration || 0), 0) / history.length 
+        : 0;
+      
+      setTotalEarned(total);
+      setTotalSessions(history.length);
+      setAverageSessionTime(avgTime);
+    } catch (error) {
+      console.error('Error updating statistics:', error);
+      setTotalEarned(0);
+      setTotalSessions(0);
+      setAverageSessionTime(0);
+    }
   };
 
   const formatDuration = (seconds) => {

@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AchievementProvider } from './context/AchievementContext';
 import './styles/global.css';
@@ -17,10 +17,13 @@ import MiningHistory from './components/Mining/MiningHistory';
 import EnhancedGames from './components/Games/EnhancedGames';
 import Achievements from './components/Achievements/Achievements';
 import Leaderboard from './components/Leaderboard/Leaderboard';
+import EnhancedLeaderboard from './components/Leaderboard/EnhancedLeaderboard';
 import Community from './components/Community/Community';
+import EnhancedCommunity from './components/Community/EnhancedCommunity';
 import Profile from './components/Profile/Profile';
 import Payment from './components/Payment/Payment';
 import AdminPanel from './components/Admin/AdminPanel';
+import AppwriteSetup from './components/Setup/AppwriteSetup';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -31,6 +34,38 @@ const ProtectedRoute = ({ children }) => {
   }
   
   return user ? children : <Navigate to="/login" replace />;
+};
+
+// OAuth Callback Component
+const OAuthCallback = () => {
+  const location = useLocation();
+  const { login } = useAuth();
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search);
+    const code = urlParams.get('code');
+    const state = urlParams.get('state');
+    const error = urlParams.get('error');
+
+    if (error) {
+      console.error('OAuth error:', error);
+      window.location.href = '/login?error=oauth_failed';
+      return;
+    }
+
+    if (code) {
+      // Handle OAuth callback
+      console.log('OAuth callback received:', { code, state });
+      
+      // For now, redirect to dashboard (you can implement token exchange later)
+      window.location.href = '/dashboard';
+    } else {
+      // No code, redirect to login
+      window.location.href = '/login';
+    }
+  }, [location]);
+
+  return <LoadingSpinner />;
 };
 
 // Admin Route Component
@@ -84,6 +119,7 @@ const AppContent = () => {
                 <Register />
               </PublicRoute>
             } />
+            <Route path="/oauth/callback" element={<OAuthCallback />} />
             <Route path="/dashboard" element={
               <ProtectedRoute>
                 <MiningDashboard />
@@ -106,12 +142,12 @@ const AppContent = () => {
             } />
             <Route path="/leaderboard" element={
               <ProtectedRoute>
-                <Leaderboard />
+                <EnhancedLeaderboard />
               </ProtectedRoute>
             } />
             <Route path="/community" element={
               <ProtectedRoute>
-                <Community />
+                <EnhancedCommunity />
               </ProtectedRoute>
             } />
             <Route path="/profile" element={
@@ -129,6 +165,7 @@ const AppContent = () => {
                 <AdminPanel />
               </AdminRoute>
             } />
+            <Route path="/setup" element={<AppwriteSetup />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

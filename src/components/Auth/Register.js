@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -8,13 +8,16 @@ import {
   faEye, 
   faEyeSlash,
   faUser,
-  faCheck
+  faGift
 } from '@fortawesome/free-solid-svg-icons';
 import { faGoogle as faGoogleBrand, faFacebook as faFacebookBrand } from '@fortawesome/free-brands-svg-icons';
 import LoadingSpinner from '../Common/LoadingSpinner';
+import socialLoginService from '../../services/SocialLoginService';
+import referralService from '../../services/ReferralService';
 import './Auth.css';
 
 const Register = () => {
+  const location = useLocation();
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -27,9 +30,19 @@ const Register = () => {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [registerError, setRegisterError] = useState('');
+  const [referralCode, setReferralCode] = useState('');
 
   const { register } = useAuth();
   const navigate = useNavigate();
+
+  // Check for referral code in URL
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search);
+    const refCode = urlParams.get('ref');
+    if (refCode) {
+      setReferralCode(refCode);
+    }
+  }, [location]);
 
   const validateForm = () => {
     const newErrors = {};
@@ -98,6 +111,17 @@ const Register = () => {
       const result = await register(formData.email, formData.password, formData.username);
       
       if (result.success) {
+        // Process referral code if present
+        if (referralCode && result.user) {
+          try {
+            await referralService.processReferral(referralCode, result.user.$id);
+            console.log('Referral processed successfully');
+          } catch (referralError) {
+            console.error('Referral processing failed:', referralError);
+            // Don't block registration if referral fails
+          }
+        }
+        
         navigate('/dashboard');
       } else {
         setRegisterError(result.error || 'Registration failed. Please try again.');
@@ -109,9 +133,77 @@ const Register = () => {
     }
   };
 
-  const handleSocialRegister = (provider) => {
-    // Mock social registration
-    console.log(`${provider} registration clicked`);
+  const handleSocialRegister = async (provider) => {
+    setIsLoading(true);
+    setRegisterError('');
+
+    try {
+      let result;
+      
+      if (provider === 'google') {
+        result = await socialLoginService.signInWithGoogle();
+      } else if (provider === 'facebook') {
+        result = await socialLoginService.signInWithFacebook();
+      } else {
+        throw new Error('Unsupported provider');
+      }
+
+      if (result.success) {
+        // Handle redirect to OAuth provider
+        if (result.message && result.message.includes('Redirecting')) {
+          // The redirect is already happening via window.location.href
+          return;
+        }
+        
+        // Handle successful OAuth callback or demo simulation
+        if (result.user) {
+          // Show success message for demo registration
+          if (result.message && result.message.includes('Demo')) {
+            alert(result.message);
+          }
+          
+          const socialUser = result.user;
+          
+          // Check if user already exists
+          const existingUsers = JSON.parse(localStorage.getItem('cryptoAllUsers') || '[]');
+          const existingUser = existingUsers.find(u => u.email === socialUser.email);
+          
+          if (existingUser) {
+            setRegisterError('An account with this email already exists. Please sign in instead.');
+            return;
+          }
+
+          // Create new user
+          const newUser = {
+            id: socialUser.id,
+            email: socialUser.email,
+            username: socialUser.name || socialUser.firstName,
+            password: `social_${socialUser.provider}_${socialUser.id}`,
+            avatar: socialUser.avatar,
+            joinDate: new Date().toISOString(),
+            isPremium: false,
+            socialProvider: socialUser.provider,
+            socialId: socialUser.id
+          };
+          
+          existingUsers.push(newUser);
+          localStorage.setItem('cryptoAllUsers', JSON.stringify(existingUsers));
+          
+          // Set current user
+          localStorage.setItem('cryptoCurrentUser', JSON.stringify(newUser));
+          
+          // Navigate to dashboard
+          navigate('/dashboard');
+        }
+      } else {
+        setRegisterError(result.error || `${provider} registration failed`);
+      }
+    } catch (error) {
+      console.error(`${provider} registration error:`, error);
+      setRegisterError(`${provider} registration failed. Please try again or use email/password.`);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const getPasswordStrength = () => {
@@ -162,6 +254,16 @@ const Register = () => {
             <h1 className="gradient-text">Create Account</h1>
             <p>Join CryptoMiner and start earning today</p>
           </div>
+
+          {referralCode && (
+            <div className="referral-notice">
+              <div className="referral-badge">
+                <FontAwesomeIcon icon={faGift} />
+                Referral Code Applied
+              </div>
+              <p>You're joining with referral code: <strong>{referralCode}</strong></p>
+            </div>
+          )}
 
           {registerError && (
             <div className="auth-error">

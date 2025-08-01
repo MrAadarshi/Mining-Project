@@ -114,6 +114,21 @@
   height: 70px;
 }
 
+.notification-bell {
+  position: relative;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+
+.notification-bell:hover {
+  background: var(--bg-primary);
+  color: var(--accent-color);
+}
+
 /* Balance Display */
 .balance-display {
   display: inline-flex;

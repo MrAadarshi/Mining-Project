@@ -18,7 +18,10 @@ import {
   faRocket,
   faLightbulb,
   faQuestionCircle,
-  faNewspaper
+  faNewspaper,
+  faEye,
+  faTimes,
+  faPaperPlane
 } from '@fortawesome/free-solid-svg-icons';
 import './EnhancedCommunity.css';
 
@@ -29,6 +32,14 @@ const EnhancedCommunity = () => {
   const [newPost, setNewPost] = useState({ title: '', content: '', category: 'general' });
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);
+  const [showPostModal, setShowPostModal] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [chatMessages, setChatMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState('');
+  const [activeChatRoom, setActiveChatRoom] = useState('general');
+  const [showHelpModal, setShowHelpModal] = useState(false);
+  const [selectedHelpTopic, setSelectedHelpTopic] = useState(null);
+  const [chatInputFocused, setChatInputFocused] = useState(false);
 
   // Sample community data
   const samplePosts = [
@@ -44,7 +55,11 @@ const EnhancedCommunity = () => {
       views: 156,
       timestamp: '2 hours ago',
       isPremium: false,
-      tags: ['beginner', 'strategy', 'mining']
+      tags: ['beginner', 'strategy', 'mining'],
+      repliesList: [
+        { id: 1, author: 'MiningMaster', content: 'Start with short sessions and gradually increase!', timestamp: '1 hour ago' },
+        { id: 2, author: 'CryptoPro', content: 'Focus on daily challenges for bonus rewards!', timestamp: '30 min ago' }
+      ]
     },
     {
       id: 2,
@@ -58,7 +73,11 @@ const EnhancedCommunity = () => {
       views: 234,
       timestamp: '4 hours ago',
       isPremium: true,
-      tags: ['gaming', 'rewards', 'fun']
+      tags: ['gaming', 'rewards', 'fun'],
+      repliesList: [
+        { id: 1, author: 'LuckyPlayer', content: 'Congrats! Which game was it?', timestamp: '3 hours ago' },
+        { id: 2, author: 'GameMaster', content: 'Crypto Puzzle - highly recommend!', timestamp: '2 hours ago' }
+      ]
     },
     {
       id: 3,
@@ -72,7 +91,11 @@ const EnhancedCommunity = () => {
       views: 445,
       timestamp: '6 hours ago',
       isPremium: true,
-      tags: ['referrals', 'earnings', 'tiers']
+      tags: ['referrals', 'earnings', 'tiers'],
+      repliesList: [
+        { id: 1, author: 'ReferralPro', content: 'Same here! Tier system is great!', timestamp: '5 hours ago' },
+        { id: 2, author: 'NewUser', content: 'How do I start with referrals?', timestamp: '4 hours ago' }
+      ]
     },
     {
       id: 4,
@@ -86,11 +109,16 @@ const EnhancedCommunity = () => {
       views: 189,
       timestamp: '8 hours ago',
       isPremium: false,
-      tags: ['challenges', 'daily', 'engagement']
+      tags: ['challenges', 'daily', 'engagement'],
+      repliesList: [
+        { id: 1, author: 'DailyUser', content: 'Mining challenges are my favorite!', timestamp: '7 hours ago' },
+        { id: 2, author: 'ChallengeChamp', content: 'Same! The rewards are amazing!', timestamp: '6 hours ago' }
+      ]
     }
   ];
 
   const categories = [
+    { id: 'all', name: 'All Categories', icon: faComments },
     { id: 'general', name: 'General Discussion', icon: faComments },
     { id: 'mining', name: 'Mining Tips', icon: faRocket },
     { id: 'gaming', name: 'Gaming', icon: faTrophy },
@@ -101,6 +129,73 @@ const EnhancedCommunity = () => {
     { id: 'ideas', name: 'Feature Ideas', icon: faLightbulb }
   ];
 
+  const chatRooms = [
+    { id: 'general', name: 'General Chat', online: 234, icon: faUsers },
+    { id: 'mining', name: 'Mining Tips', online: 89, icon: faRocket },
+    { id: 'gaming', name: 'Gaming', online: 156, icon: faTrophy },
+    { id: 'referrals', name: 'Referrals', online: 78, icon: faUsers }
+  ];
+
+  // Chat messages for each room
+  const roomMessages = {
+    general: [
+      { id: 1, author: 'CryptoNewbie', avatar: '👤', content: 'Hey everyone! Just started mining today!', time: '2:30 PM' },
+      { id: 2, author: 'MiningMaster', avatar: '👑', content: 'Welcome! Feel free to ask any questions!', time: '2:32 PM' },
+      { id: 3, author: 'GameMaster', avatar: '🎮', content: 'Anyone playing the new games?', time: '2:35 PM' },
+      { id: 4, author: 'ReferralKing', avatar: '👑', content: 'Referral rewards are amazing!', time: '2:40 PM' }
+    ],
+    mining: [
+      { id: 1, author: 'MiningPro', avatar: '⚡', content: 'Best mining strategy: start with 30-minute sessions', time: '2:25 PM' },
+      { id: 2, author: 'CryptoMiner', avatar: '🔧', content: 'Daily challenges give the best rewards!', time: '2:28 PM' },
+      { id: 3, author: 'MiningMaster', avatar: '👑', content: 'Focus on consistency over long sessions', time: '2:30 PM' }
+    ],
+    gaming: [
+      { id: 1, author: 'GameMaster', avatar: '🎮', content: 'Crypto Puzzle is my favorite game!', time: '2:20 PM' },
+      { id: 2, author: 'LuckyPlayer', avatar: '🎯', content: 'Just won 0.0005 BTC from Lucky Dice!', time: '2:22 PM' },
+      { id: 3, author: 'GamerPro', avatar: '🏆', content: 'The games here are actually profitable!', time: '2:25 PM' }
+    ],
+    referrals: [
+      { id: 1, author: 'ReferralKing', avatar: '👑', content: 'Tier system is the best feature!', time: '2:15 PM' },
+      { id: 2, author: 'ReferralPro', avatar: '📈', content: 'I\'ve earned 0.01 BTC from referrals this month', time: '2:18 PM' },
+      { id: 3, author: 'NewReferrer', avatar: '🌟', content: 'How do I get more referrals?', time: '2:20 PM' }
+    ]
+  };
+
+  const helpTopics = {
+    'getting-started': {
+      title: 'Getting Started',
+      content: [
+        'How to start mining: Click the "Start Mining" button on the dashboard',
+        'Understanding rewards: You earn BTC for each mining session',
+        'Account setup: Complete your profile to unlock all features'
+      ]
+    },
+    'mining': {
+      title: 'Mining Guide',
+      content: [
+        'Mining strategies: Start with short sessions and increase gradually',
+        'Session management: You can pause and resume mining anytime',
+        'Reward calculations: Rewards are based on session duration and hash rate'
+      ]
+    },
+    'games-challenges': {
+      title: 'Games & Challenges',
+      content: [
+        'How to play games: Click on any game in the Games section',
+        'Daily challenges: Complete daily tasks for bonus rewards',
+        'Game rewards: Win BTC by playing games and completing challenges'
+      ]
+    },
+    'referrals': {
+      title: 'Referral System',
+      content: [
+        'How referrals work: Share your unique referral link with friends',
+        'Tier system: Earn more rewards as you reach higher tiers',
+        'Sharing your link: Use social media or direct sharing options'
+      ]
+    }
+  };
+
   const communityStats = {
     totalMembers: 15420,
     activeToday: 2341,
@@ -110,10 +205,20 @@ const EnhancedCommunity = () => {
 
   useEffect(() => {
     loadPosts();
+    loadChatMessages();
   }, []);
+
+  // Update chat messages when room changes
+  useEffect(() => {
+    setChatMessages(roomMessages[activeChatRoom] || []);
+  }, [activeChatRoom]);
 
   const loadPosts = () => {
     setPosts(samplePosts);
+  };
+
+  const loadChatMessages = () => {
+    setChatMessages(roomMessages[activeChatRoom] || []);
   };
 
   const handleCreatePost = () => {
@@ -130,12 +235,16 @@ const EnhancedCommunity = () => {
         views: 0,
         timestamp: 'Just now',
         isPremium: user?.isPremium || false,
-        tags: []
+        tags: [],
+        repliesList: []
       };
       
       setPosts([post, ...posts]);
       setNewPost({ title: '', content: '', category: 'general' });
       setShowCreatePost(false);
+      alert('Post created successfully!');
+    } else {
+      alert('Please fill in both title and content!');
     }
   };
 
@@ -146,7 +255,66 @@ const EnhancedCommunity = () => {
   };
 
   const handleReply = (postId) => {
-    setSelectedPost(posts.find(post => post.id === postId));
+    const post = posts.find(p => p.id === postId);
+    setSelectedPost(post);
+    setShowPostModal(true);
+  };
+
+  const handleViewPost = (postId) => {
+    const post = posts.find(p => p.id === postId);
+    setSelectedPost(post);
+    setShowPostModal(true);
+  };
+
+  const handleSendMessage = () => {
+    if (newMessage.trim()) {
+      const message = {
+        id: Date.now(),
+        author: user?.username || 'Anonymous',
+        avatar: user?.isPremium ? '👑' : '👤',
+        content: newMessage,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      
+      // Add message to current room
+      const updatedMessages = [...chatMessages, message];
+      setChatMessages(updatedMessages);
+      
+      // Update room messages
+      roomMessages[activeChatRoom] = updatedMessages;
+      
+      setNewMessage('');
+      
+      // Auto-scroll to bottom after sending message
+      setTimeout(() => {
+        const messagesContainer = document.querySelector('.messages-container');
+        if (messagesContainer) {
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+      }, 100);
+    }
+  };
+
+  const handleChatRoomChange = (roomId) => {
+    setActiveChatRoom(roomId);
+    setChatMessages(roomMessages[roomId] || []);
+    
+    // Auto-scroll to bottom when changing rooms
+    setTimeout(() => {
+      const messagesContainer = document.querySelector('.messages-container');
+      if (messagesContainer) {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+    }, 100);
+  };
+
+  const handleJoinEvent = (eventId) => {
+    alert(`Joined event ${eventId}! You will be notified when it starts.`);
+  };
+
+  const handleHelpTopic = (topicId) => {
+    setSelectedHelpTopic(helpTopics[topicId]);
+    setShowHelpModal(true);
   };
 
   const getCategoryIcon = (categoryId) => {
@@ -159,11 +327,23 @@ const EnhancedCommunity = () => {
     return category ? category.name : 'General';
   };
 
+  const getFilteredPosts = () => {
+    if (selectedCategory === 'all') return posts;
+    return posts.filter(post => post.category === selectedCategory);
+  };
+
   const formatNumber = (num) => {
     if (num >= 1000) {
       return (num / 1000).toFixed(1) + 'k';
     }
     return num.toString();
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
   };
 
   return (
@@ -269,9 +449,12 @@ const EnhancedCommunity = () => {
 
             {/* Category Filter */}
             <div className="category-filter">
-              <button className="category-btn active">All Categories</button>
               {categories.map(category => (
-                <button key={category.id} className="category-btn">
+                <button 
+                  key={category.id} 
+                  className={`category-btn ${selectedCategory === category.id ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(category.id)}
+                >
                   <FontAwesomeIcon icon={category.icon} />
                   {category.name}
                 </button>
@@ -288,7 +471,7 @@ const EnhancedCommunity = () => {
                       className="close-btn"
                       onClick={() => setShowCreatePost(false)}
                     >
-                      ×
+                      <FontAwesomeIcon icon={faTimes} />
                     </button>
                   </div>
                   
@@ -299,7 +482,7 @@ const EnhancedCommunity = () => {
                         value={newPost.category}
                         onChange={(e) => setNewPost({...newPost, category: e.target.value})}
                       >
-                        {categories.map(category => (
+                        {categories.filter(cat => cat.id !== 'all').map(category => (
                           <option key={category.id} value={category.id}>
                             {category.name}
                           </option>
@@ -348,7 +531,7 @@ const EnhancedCommunity = () => {
 
             {/* Posts List */}
             <div className="posts-list">
-              {posts.map(post => (
+              {getFilteredPosts().map(post => (
                 <div key={post.id} className="post-card">
                   <div className="post-header">
                     <div className="post-author">
@@ -371,17 +554,19 @@ const EnhancedCommunity = () => {
                     </div>
                     
                     <div className="post-actions">
-                      <button className="action-btn">
+                      <button className="action-btn" title="Bookmark">
                         <FontAwesomeIcon icon={faBookmark} />
                       </button>
-                      <button className="action-btn">
+                      <button className="action-btn" title="Share">
                         <FontAwesomeIcon icon={faShare} />
                       </button>
                     </div>
                   </div>
                   
                   <div className="post-content">
-                    <h3 className="post-title">{post.title}</h3>
+                    <h3 className="post-title" onClick={() => handleViewPost(post.id)} style={{cursor: 'pointer'}}>
+                      {post.title}
+                    </h3>
                     <p className="post-text">{post.content}</p>
                     
                     {post.tags.length > 0 && (
@@ -398,6 +583,7 @@ const EnhancedCommunity = () => {
                       <button 
                         className="stat-btn"
                         onClick={() => handleLike(post.id)}
+                        title="Like"
                       >
                         <FontAwesomeIcon icon={faThumbsUp} />
                         <span>{post.likes}</span>
@@ -406,13 +592,14 @@ const EnhancedCommunity = () => {
                       <button 
                         className="stat-btn"
                         onClick={() => handleReply(post.id)}
+                        title="Reply"
                       >
                         <FontAwesomeIcon icon={faReply} />
                         <span>{post.replies}</span>
                       </button>
                       
-                      <div className="stat-btn">
-                        <FontAwesomeIcon icon={faUsers} />
+                      <div className="stat-btn" title="Views">
+                        <FontAwesomeIcon icon={faEye} />
                         <span>{post.views} views</span>
                       </div>
                     </div>
@@ -429,46 +616,46 @@ const EnhancedCommunity = () => {
             <h2>💬 Live Chat</h2>
             <div className="chat-container">
               <div className="chat-rooms">
-                <div className="room active">
-                  <FontAwesomeIcon icon={faUsers} />
-                  <span>General Chat</span>
-                  <span className="online-count">234 online</span>
-                </div>
-                <div className="room">
-                  <FontAwesomeIcon icon={faRocket} />
-                  <span>Mining Tips</span>
-                  <span className="online-count">89 online</span>
-                </div>
-                <div className="room">
-                  <FontAwesomeIcon icon={faTrophy} />
-                  <span>Gaming</span>
-                  <span className="online-count">156 online</span>
-                </div>
+                {chatRooms.map(room => (
+                  <div 
+                    key={room.id}
+                    className={`room ${activeChatRoom === room.id ? 'active' : ''}`}
+                    onClick={() => handleChatRoomChange(room.id)}
+                  >
+                    <FontAwesomeIcon icon={room.icon} />
+                    <span>{room.name}</span>
+                    <span className="online-count">{room.online} online</span>
+                  </div>
+                ))}
               </div>
               
               <div className="chat-messages">
+                <div className="chat-header">
+                  <h3>{chatRooms.find(r => r.id === activeChatRoom)?.name}</h3>
+                  <span className="room-status">
+                    {chatRooms.find(r => r.id === activeChatRoom)?.online} online
+                  </span>
+                </div>
+                
                 <div className="messages-container">
-                  <div className="message">
-                    <div className="message-avatar">👤</div>
-                    <div className="message-content">
-                      <div className="message-header">
-                        <span className="message-author">CryptoNewbie</span>
-                        <span className="message-time">2:30 PM</span>
+                  {chatMessages.length > 0 ? (
+                    chatMessages.map(message => (
+                      <div key={message.id} className={`message ${message.author === (user?.username || 'Anonymous') ? 'own-message' : ''}`}>
+                        <div className="message-avatar">{message.avatar}</div>
+                        <div className="message-content">
+                          <div className="message-header">
+                            <span className="message-author">{message.author}</span>
+                            <span className="message-time">{message.time}</span>
+                          </div>
+                          <div className="message-text">{message.content}</div>
+                        </div>
                       </div>
-                      <div className="message-text">Hey everyone! Just started mining today!</div>
+                    ))
+                  ) : (
+                    <div className="no-messages">
+                      <p>No messages yet. Start the conversation!</p>
                     </div>
-                  </div>
-                  
-                  <div className="message">
-                    <div className="message-avatar">👑</div>
-                    <div className="message-content">
-                      <div className="message-header">
-                        <span className="message-author">MiningMaster</span>
-                        <span className="message-time">2:32 PM</span>
-                      </div>
-                      <div className="message-text">Welcome! Feel free to ask any questions!</div>
-                    </div>
-                  </div>
+                  )}
                 </div>
                 
                 <div className="chat-input">
@@ -476,9 +663,18 @@ const EnhancedCommunity = () => {
                     type="text" 
                     placeholder="Type your message..."
                     className="message-input"
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    onFocus={() => setChatInputFocused(true)}
+                    onBlur={() => setChatInputFocused(false)}
                   />
-                  <button className="send-btn">
-                    <FontAwesomeIcon icon={faRocket} />
+                  <button 
+                    className={`send-btn ${newMessage.trim() ? 'active' : ''}`} 
+                    onClick={handleSendMessage}
+                    disabled={!newMessage.trim()}
+                  >
+                    <FontAwesomeIcon icon={faPaperPlane} />
                   </button>
                 </div>
               </div>
@@ -502,7 +698,9 @@ const EnhancedCommunity = () => {
                   <div className="event-participants">👥 234 participants</div>
                   <div className="event-time">⏰ 2 days left</div>
                 </div>
-                <button className="join-event-btn">Join Event</button>
+                <button className="join-event-btn" onClick={() => handleJoinEvent(1)}>
+                  Join Event
+                </button>
               </div>
               
               <div className="event-card">
@@ -516,7 +714,9 @@ const EnhancedCommunity = () => {
                   <div className="event-participants">👥 156 participants</div>
                   <div className="event-time">⏰ 5 days left</div>
                 </div>
-                <button className="join-event-btn">Join Event</button>
+                <button className="join-event-btn" onClick={() => handleJoinEvent(2)}>
+                  Join Event
+                </button>
               </div>
             </div>
           </div>
@@ -530,37 +730,125 @@ const EnhancedCommunity = () => {
               <div className="help-category">
                 <h3>Getting Started</h3>
                 <ul>
-                  <li>How to start mining</li>
-                  <li>Understanding rewards</li>
-                  <li>Account setup guide</li>
+                  <li onClick={() => handleHelpTopic('getting-started')}>How to start mining</li>
+                  <li onClick={() => handleHelpTopic('getting-started')}>Understanding rewards</li>
+                  <li onClick={() => handleHelpTopic('getting-started')}>Account setup guide</li>
                 </ul>
               </div>
               
               <div className="help-category">
                 <h3>Mining</h3>
                 <ul>
-                  <li>Mining strategies</li>
-                  <li>Session management</li>
-                  <li>Reward calculations</li>
+                  <li onClick={() => handleHelpTopic('mining')}>Mining strategies</li>
+                  <li onClick={() => handleHelpTopic('mining')}>Session management</li>
+                  <li onClick={() => handleHelpTopic('mining')}>Reward calculations</li>
                 </ul>
               </div>
               
               <div className="help-category">
                 <h3>Games & Challenges</h3>
                 <ul>
-                  <li>How to play games</li>
-                  <li>Daily challenges guide</li>
-                  <li>Game rewards explained</li>
+                  <li onClick={() => handleHelpTopic('games-challenges')}>How to play games</li>
+                  <li onClick={() => handleHelpTopic('games-challenges')}>Daily challenges guide</li>
+                  <li onClick={() => handleHelpTopic('games-challenges')}>Game rewards explained</li>
                 </ul>
               </div>
               
               <div className="help-category">
                 <h3>Referrals</h3>
                 <ul>
-                  <li>How referrals work</li>
-                  <li>Tier system explained</li>
-                  <li>Sharing your link</li>
+                  <li onClick={() => handleHelpTopic('referrals')}>How referrals work</li>
+                  <li onClick={() => handleHelpTopic('referrals')}>Tier system explained</li>
+                  <li onClick={() => handleHelpTopic('referrals')}>Sharing your link</li>
                 </ul>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Post Detail Modal */}
+        {showPostModal && selectedPost && (
+          <div className="create-post-modal">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h3>{selectedPost.title}</h3>
+                <button 
+                  className="close-btn"
+                  onClick={() => setShowPostModal(false)}
+                >
+                  <FontAwesomeIcon icon={faTimes} />
+                </button>
+              </div>
+              
+              <div className="modal-body">
+                <div className="post-detail">
+                  <div className="post-author">
+                    <div className="author-avatar">
+                      {selectedPost.authorAvatar}
+                      {selectedPost.isPremium && (
+                        <span className="premium-badge">★</span>
+                      )}
+                    </div>
+                    <div className="author-info">
+                      <div className="author-name">{selectedPost.author}</div>
+                      <div className="post-meta">
+                        <span className="category">
+                          <FontAwesomeIcon icon={getCategoryIcon(selectedPost.category)} />
+                          {getCategoryName(selectedPost.category)}
+                        </span>
+                        <span className="timestamp">{selectedPost.timestamp}</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="post-content">
+                    <p>{selectedPost.content}</p>
+                  </div>
+                  
+                  <div className="post-stats">
+                    <span>👍 {selectedPost.likes}</span>
+                    <span>💬 {selectedPost.replies}</span>
+                    <span>👁️ {selectedPost.views} views</span>
+                  </div>
+                  
+                  <div className="replies-section">
+                    <h4>Replies ({selectedPost.repliesList.length})</h4>
+                    {selectedPost.repliesList.map(reply => (
+                      <div key={reply.id} className="reply-item">
+                        <div className="reply-author">{reply.author}</div>
+                        <div className="reply-content">{reply.content}</div>
+                        <div className="reply-time">{reply.timestamp}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Help Topic Modal */}
+        {showHelpModal && selectedHelpTopic && (
+          <div className="create-post-modal">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h3>{selectedHelpTopic.title}</h3>
+                <button 
+                  className="close-btn"
+                  onClick={() => setShowHelpModal(false)}
+                >
+                  <FontAwesomeIcon icon={faTimes} />
+                </button>
+              </div>
+              
+              <div className="modal-body">
+                <div className="help-content">
+                  {selectedHelpTopic.content.map((item, index) => (
+                    <div key={index} className="help-item">
+                      <p>{item}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

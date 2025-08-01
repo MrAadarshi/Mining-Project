@@ -177,6 +177,8 @@
   font-size: 0.875rem;
   color: var(--text-secondary);
   user-select: none;
+  position: relative;
+  z-index: 1;
 }
 
 .checkbox-label input[type="checkbox"] {
@@ -191,6 +193,8 @@
   position: relative;
   transition: var(--transition-fast);
   background: var(--bg-secondary);
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .checkbox-label input[type="checkbox"]:checked + .checkmark {
@@ -212,6 +216,11 @@
 
 .checkbox-label:hover .checkmark {
   border-color: var(--highlight-primary);
+}
+
+.checkbox-label span {
+  position: relative;
+  z-index: 1;
 }
 
 /* Divider */
@@ -290,6 +299,81 @@
 .form-input.error {
   border-color: var(--danger);
   box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Ensure checkbox is not affected by form error styles */
+.checkbox-label {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Ensure form group with checkbox doesn't get error styling */
+.form-group:has(.checkbox-label) {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Additional isolation for checkbox container */
+.form-group .checkbox-label {
+  position: relative;
+  z-index: 10;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Specific fix for checkbox form group */
+.form-group:has(.checkbox-label),
+.form-group .checkbox-label {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none !important;
+}
+
+/* Ensure no error styling affects checkbox */
+.checkbox-label.error,
+.form-group.error .checkbox-label {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Referral Notice */
+.referral-notice {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: rgba(233, 69, 96, 0.1);
+  border: 1px solid var(--highlight-primary);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.referral-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--highlight-primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.referral-notice p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.referral-notice strong {
+  color: var(--highlight-primary);
+  font-weight: 600;
 }
 
 /* Responsive Design */

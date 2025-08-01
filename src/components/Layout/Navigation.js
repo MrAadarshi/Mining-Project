@@ -15,7 +15,8 @@ import {
   faTrophy,
   faCrown,
   faUsers,
-  faShieldAlt
+  faShieldAlt,
+  faBell
 } from '@fortawesome/free-solid-svg-icons';
 import './Navigation.css';
 
@@ -101,6 +102,11 @@ const Navigation = () => {
 
         {/* User Section */}
         <div className="nav-user">
+          {/* Notification Bell */}
+          <div className="notification-bell">
+            <FontAwesomeIcon icon={faBell} />
+          </div>
+          
           {/* Balance Display */}
           <div className="balance-display">
             <FontAwesomeIcon icon={faCoins} className="balance-icon" />

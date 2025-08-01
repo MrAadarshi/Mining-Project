@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -6,14 +6,11 @@ import {
   faEnvelope, 
   faLock, 
   faEye, 
-  faEyeSlash,
-  faGoogle,
-  faFacebook,
-  faBug,
-  faUserPlus
+  faEyeSlash
 } from '@fortawesome/free-solid-svg-icons';
 import { faGoogle as faGoogleBrand, faFacebook as faFacebookBrand } from '@fortawesome/free-brands-svg-icons';
 import LoadingSpinner from '../Common/LoadingSpinner';
+import socialLoginService from '../../services/SocialLoginService';
 import './Auth.css';
 
 const Login = () => {
@@ -26,23 +23,12 @@ const Login = () => {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
-  const [showDebug, setShowDebug] = useState(false);
-  const [storedUsers, setStoredUsers] = useState([]);
+
 
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  // Check localStorage for existing users
-  useEffect(() => {
-    const users = localStorage.getItem('cryptoAllUsers');
-    if (users) {
-      try {
-        setStoredUsers(JSON.parse(users));
-      } catch (error) {
-        console.error('Error parsing stored users:', error);
-      }
-    }
-  }, []);
+
 
   const validateForm = () => {
     const newErrors = {};
@@ -104,37 +90,77 @@ const Login = () => {
     }
   };
 
-  const handleSocialLogin = (provider) => {
-    // Mock social login
-    console.log(`${provider} login clicked`);
-  };
+  const handleSocialLogin = async (provider) => {
+    setIsLoading(true);
+    setLoginError('');
 
-  const clearAllData = () => {
-    if (window.confirm('This will clear all stored data. Are you sure?')) {
-      localStorage.clear();
-      setStoredUsers([]);
-      alert('All data cleared. You can now register a new account.');
+    try {
+      let result;
+      
+      if (provider === 'google') {
+        result = await socialLoginService.signInWithGoogle();
+      } else if (provider === 'facebook') {
+        result = await socialLoginService.signInWithFacebook();
+      } else {
+        throw new Error('Unsupported provider');
+      }
+
+      if (result.success) {
+        // Handle redirect to OAuth provider
+        if (result.message && result.message.includes('Redirecting')) {
+          // The redirect is already happening via window.location.href
+          return;
+        }
+        
+        // Handle successful OAuth callback or demo simulation
+        if (result.user) {
+          // Show success message for demo login
+          if (result.message && result.message.includes('Demo')) {
+            alert(result.message);
+          }
+          
+          const socialUser = result.user;
+          
+          // Check if user already exists
+          const existingUsers = JSON.parse(localStorage.getItem('cryptoAllUsers') || '[]');
+          let user = existingUsers.find(u => u.email === socialUser.email);
+          
+          if (!user) {
+            // Create new user from social login
+            user = {
+              id: socialUser.id,
+              email: socialUser.email,
+              username: socialUser.name || socialUser.firstName,
+              password: `social_${socialUser.provider}_${socialUser.id}`,
+              avatar: socialUser.avatar,
+              joinDate: new Date().toISOString(),
+              isPremium: false,
+              socialProvider: socialUser.provider,
+              socialId: socialUser.id
+            };
+            
+            existingUsers.push(user);
+            localStorage.setItem('cryptoAllUsers', JSON.stringify(existingUsers));
+          }
+
+          // Set current user
+          localStorage.setItem('cryptoCurrentUser', JSON.stringify(user));
+          
+          // Navigate to dashboard
+          navigate('/dashboard');
+        }
+      } else {
+        setLoginError(result.error || `${provider} login failed`);
+      }
+    } catch (error) {
+      console.error(`${provider} login error:`, error);
+      setLoginError(`${provider} login failed. Please try again or use email/password.`);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const createTestUser = () => {
-    const testUser = {
-      id: Date.now().toString(),
-      email: 'test@example.com',
-      password: '123456',
-      username: 'testuser',
-      avatar: 'https://via.placeholder.com/150',
-      joinDate: new Date().toISOString(),
-      isPremium: false
-    };
 
-    const existingUsers = JSON.parse(localStorage.getItem('cryptoAllUsers') || '[]');
-    existingUsers.push(testUser);
-    localStorage.setItem('cryptoAllUsers', JSON.stringify(existingUsers));
-    setStoredUsers(existingUsers);
-    
-    alert('Test user created! Email: test@example.com, Password: 123456');
-  };
 
   return (
     <div className="auth-container">
@@ -283,64 +309,7 @@ const Login = () => {
             </Link>
           </div>
 
-          {/* Debug Section */}
-          <div className="debug-section" style={{ marginTop: '20px', padding: '15px', border: '1px solid #e94560', borderRadius: '8px' }}>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setShowDebug(!showDebug)}
-              style={{ marginBottom: '10px' }}
-            >
-              <FontAwesomeIcon icon={faBug} />
-              {showDebug ? ' Hide Debug Info' : ' Show Debug Info'}
-            </button>
-            
-            {showDebug && (
-              <div>
-                <h4 style={{ color: '#e94560', marginBottom: '10px' }}>Debug Information</h4>
-                
-                <div style={{ marginBottom: '15px' }}>
-                  <strong>Stored Users ({storedUsers.length}):</strong>
-                  {storedUsers.length > 0 ? (
-                    <ul style={{ marginTop: '5px', fontSize: '12px' }}>
-                      {storedUsers.map((user, index) => (
-                        <li key={index}>
-                          Email: {user.email} | Username: {user.username} | ID: {user.id}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p style={{ color: '#ffc107', fontSize: '12px' }}>No users found in localStorage</p>
-                  )}
-                </div>
 
-                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="btn btn-warning btn-sm"
-                    onClick={createTestUser}
-                  >
-                    <FontAwesomeIcon icon={faUserPlus} />
-                    Create Test User
-                  </button>
-                  
-                  <button
-                    type="button"
-                    className="btn btn-danger btn-sm"
-                    onClick={clearAllData}
-                  >
-                    Clear All Data
-                  </button>
-                </div>
-
-                <p style={{ fontSize: '11px', color: '#b8b9bc', marginTop: '10px' }}>
-                  <strong>Test User Credentials:</strong><br/>
-                  Email: test@example.com<br/>
-                  Password: 123456
-                </p>
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </div>
